@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Editor</title>
+
+  <!-- ✅ Libreria PDF-lib -->
+  <script src="libs/pdf-lib.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: sans-serif;
+      background-color: #eaeaea;
+    }
+
+    #pdfCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    #editorPanel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 320px;
+      background-color: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1100;
+      cursor: move;
+    }
+
+    #editorPanel textarea {
+      width: 100%;
+      min-width: 300px;
+      height: 80px;
+      resize: vertical;
+      box-sizing: border-box;
+      font-size: 14px;
+      padding: 6px;
+    }
+
+    .buttonGroup {
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .buttonGroup button {
+      padding: 6px 14px;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .navigationGroup {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navigationGroup button {
+      font-size: 13px;
+      padding: 4px 10px;
+    }
+
+    .navigationGroup span {
+      font-size: 14px;
+      flex-grow: 1;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="pdfCanvas"></canvas>
+
+  <div id="editorPanel">
+    <textarea id="textEdit" placeholder="Scrivi qui..."></textarea>
+
+    <div class="buttonGroup">
+      <button id="applyChanges">Applica</button>
+      <button id="saveFinal">Salva</button>
+    </div>
+
+    <div class="navigationGroup">
+      <button id="prevPage">«</button>
+      <span id="pageIndicator">Pagina 1 di 1</span>
+      <button id="nextPage">»</button>
+    </div>
+  </div>
+
+  <script>
+    (function enableDragPanel() {
+      const panel = document.getElementById('editorPanel');
+      let offsetX = 0, offsetY = 0, isDragging = false;
+
+      panel.addEventListener('mousedown', e => {
+        isDragging = true;
+        offsetX = e.clientX - panel.offsetLeft;
+        offsetY = e.clientY - panel.offsetTop;
+        panel.style.cursor = 'grabbing';
+      });
+
+      document.addEventListener('mousemove', e => {
+        if (isDragging) {
+          panel.style.left = (e.clientX - offsetX) + 'px';
+          panel.style.top = (e.clientY - offsetY) + 'px';
+          panel.style.right = 'auto';
+        }
+      });
+
+      document.addEventListener('mouseup', () => {
+        isDragging = false;
+        panel.style.cursor = 'move';
+      });
+    })();
+  </script>
+
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>
+
