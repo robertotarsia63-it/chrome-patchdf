@@ -111,5 +111,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## 🧪 RT Lab  
 Progetto open source sviluppato da **RT Lab – Roberto Tarsia**  
-Per contatti: **roberto.tarsia63@gmail.com**
+Per contatti: **robertotarsia63@gmail.com**
 
